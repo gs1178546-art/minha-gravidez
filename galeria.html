@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Imagens Fetais</title>
+    <link rel="stylesheet" href="galeria.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="gallery-header">
+        <div class="container">
+            <h1>Galeria Fetal <span>Izabelly</span></h1>
+            <p>Faça o download das ilustrações do desenvolvimento do bebê (Semanas 4 a 40).</p>
+            <a href="index.html" class="back-link">&larr; Voltar para o App</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="galleryGrid" class="gallery-grid">
+            <!-- Renderizado via JS -->
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Renderizar a galeria dinamicamente
+        const grid = document.getElementById('galleryGrid');
+        
+        Object.keys(weeksData).sort((a,b) => a-b).forEach(week => {
+            const data = weeksData[week];
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            
+            // Determinar a extensão do arquivo para o link de download
+            const fileExt = data.image.split('.').pop();
+            
+            item.innerHTML = `
+                <div class="image-wrapper">
+                    <img src="${data.image}" alt="${data.title}">
+                </div>
+                <div class="item-info">
+                    <h3>${data.title}</h3>
+                    <p>${data.size}</p>
+                    <a href="${data.image}" download="bebe_semana_${week}.${fileExt}" class="download-btn">Baixar Imagem</a>
+                </div>
+            `;
+            grid.appendChild(item);
+        });
+    </script>
+</body>
+</html>

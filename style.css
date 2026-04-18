@@ -1,0 +1,369 @@
+/* Estética Flo: Branco, Coral suave, Sombras grandes, Bordas arredondadas */
+:root {
+    --flo-coral: #ff7878;
+    --flo-coral-light: #fff0f0;
+    --flo-peach: #ffd8c4;
+    --bg-main: #fcfcfc;
+    --white: #ffffff;
+    --text-main: #1f1f2e;
+    --text-light: #8a8a9e;
+    --border-light: #f0f0f5;
+    --shadow: 0 10px 30px rgba(0,0,0,0.04);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==================================== */
+/* SISTEMA SPA (Telas)                  */
+/* ==================================== */
+.app-screen {
+    display: none;
+    min-height: 100vh;
+    animation: fadeIn 0.4s ease;
+}
+
+.app-screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================================== */
+/* TELAS 1 E 2: LOGIN E ONBOARDING      */
+/* ==================================== */
+.login-container, .onboarding-container {
+    max-width: 500px;
+    margin: 10vh auto;
+    background: var(--white);
+    padding: 50px 40px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.login-logo span { color: var(--flo-coral); }
+
+.login-subtitle {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.login-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    padding: 15px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    color: var(--text-main);
+}
+
+.btn-social img { width: 24px; height: 24px; }
+.btn-social:hover { background: var(--bg-main); }
+
+.login-divider {
+    margin: 20px 0;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* ==================================== */
+/* MEGA ONBOARDING (WIZARD)             */
+/* ==================================== */
+.survey-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.back-btn {
+    background: none; border: none; font-size: 1.5rem; color: var(--text-main); cursor: pointer;
+}
+.progress-bar-container {
+    flex: 1; height: 8px; background: var(--border-light); border-radius: 4px; overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%; width: 0%; background: var(--flo-coral); transition: width 0.3s ease;
+}
+.step-text {
+    font-size: 0.85rem; font-weight: 700; color: var(--text-light); white-space: nowrap;
+}
+
+.question-box {
+    text-align: left;
+    animation: fadeIn 0.3s ease;
+}
+
+.question-box h2 { font-size: 1.6rem; margin-bottom: 25px; line-height: 1.3; color: var(--text-main); }
+.options-list { display: flex; flex-direction: column; gap: 15px; }
+
+.option-btn {
+    background: var(--bg-main); border: 2px solid transparent; padding: 18px 20px;
+    border-radius: 16px; font-size: 1.1rem; font-weight: 600; color: var(--text-main);
+    text-align: left; cursor: pointer; transition: all 0.2s; width: 100%;
+}
+.option-btn:hover { background: var(--border-light); }
+.option-btn.selected { background: var(--flo-coral-light); border-color: var(--flo-coral); color: var(--flo-coral); }
+
+/* ==================================== */
+/* TELA 3: DASHBOARD / HEADER           */
+/* ==================================== */
+.app-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); }
+.logo span { color: var(--flo-coral); }
+
+.user-welcome {
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.user-welcome span {
+    color: var(--flo-coral);
+    font-weight: 800;
+}
+
+.top-nav { display: flex; gap: 30px; }
+.top-nav a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 22px 0;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+.top-nav a:hover, .top-nav a.active {
+    color: var(--flo-coral);
+    border-bottom-color: var(--flo-coral);
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+/* Calendário & Tracker */
+.date-header { margin-bottom: 20px; }
+.date-header p {
+    color: var(--text-light); font-weight: 600; text-transform: uppercase;
+    font-size: 0.9rem; letter-spacing: 1px;
+}
+.date-header h1 { font-size: 2.2rem; font-weight: 800; }
+
+.calendar-bar {
+    background: var(--flo-coral-light);
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--flo-coral);
+}
+
+.circle-container {
+    display: flex; justify-content: center; margin-bottom: 20px;
+}
+
+.circle-progress {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: conic-gradient(var(--flo-coral) 0%, var(--flo-coral) 75%, var(--border-light) 75%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; box-shadow: var(--shadow);
+}
+
+.circle-content {
+    width: 250px; height: 250px; background: var(--white);
+    border-radius: 50%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.week-label { color: var(--text-light); font-weight: 600; font-size: 1.1rem; }
+.week-number { font-size: 4rem; font-weight: 800; color: var(--text-main); line-height: 1.1; margin: 5px 0; }
+.days-left {
+    color: var(--flo-coral); font-weight: 700; font-size: 0.9rem;
+    background: var(--flo-coral-light); padding: 5px 15px; border-radius: 20px;
+}
+
+/* Controls */
+.week-controls {
+    display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 30px;
+}
+.control-btn {
+    background: var(--white); border: 1px solid var(--border-light);
+    padding: 10px 20px; border-radius: 20px; font-weight: 600; color: var(--text-main);
+    cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.02); transition: all 0.2s;
+}
+.control-btn:hover {
+    background: var(--flo-coral-light); color: var(--flo-coral); border-color: var(--flo-coral-light);
+}
+.today-btn {
+    background: var(--flo-peach); color: #c95d24; border: none;
+}
+
+/* Baby 3D Card & Hologram Effect */
+.baby-3d-card {
+    background: var(--white); border-radius: 24px; padding: 30px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center;
+}
+.image-wrapper {
+    width: 250px; height: 250px; 
+    perspective: 1000px;
+    flex-shrink: 0;
+    cursor: grab;
+}
+.image-wrapper:active { cursor: grabbing; }
+
+.baby-3d-card img { 
+    width: 100%; height: 100%; object-fit: cover; border-radius: 16px; 
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+    transform-style: preserve-3d;
+    will-change: transform;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.overlay-active {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); z-index: 9998; cursor: zoom-out;
+    opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    perspective: 1500px;
+}
+.overlay-active.show { opacity: 1; pointer-events: all; }
+
+#zoomImagePopup {
+    width: 90vw;
+    max-width: 500px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.5);
+    transform: scale(0.5);
+    transition: transform 0.1s ease-out;
+}
+.overlay-active.show #zoomImagePopup {
+    transform: scale(1) rotateX(0deg) rotateY(0deg);
+}
+
+.baby-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
+.baby-info p { font-size: 0.95rem; color: var(--text-light); }
+
+/* Logger */
+.logger-panel {
+    background: var(--white); border-radius: 24px; padding: 30px; box-shadow: var(--shadow); margin-bottom: 30px;
+}
+.logger-panel h2 { font-size: 1.5rem; margin-bottom: 5px; }
+.logger-panel p { color: var(--text-light); margin-bottom: 25px; }
+
+.symptoms-category {
+    font-size: 0.85rem; font-weight: 800; color: var(--flo-coral); text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 15px; margin-top: 25px; border-bottom: 1px solid var(--border-light); padding-bottom: 5px;
+}
+
+.symptoms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 15px; }
+
+.symptom-item {
+    display: flex; flex-direction: column; align-items: center; padding: 12px;
+    border: 1px solid var(--border-light); border-radius: 16px; cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.symptom-item:hover { background: var(--bg-main); }
+.symptom-item.active { background: var(--flo-coral-light); border-color: var(--flo-coral); }
+.symptom-item.active span { color: var(--flo-coral); font-weight: 700; }
+.symptom-icon { font-size: 1.8rem; margin-bottom: 5px; }
+.symptom-item span { font-size: 0.85rem; color: var(--text-main); font-weight: 600; line-height: 1.2; }
+
+.primary-btn {
+    width: 100%; background: var(--flo-coral); color: var(--white); border: none;
+    padding: 16px; border-radius: 16px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: background 0.2s; margin-top: 15px;
+}
+.primary-btn:hover { background: #e66565; }
+
+.success-message {
+    margin-top: 15px; text-align: center; color: #4caf50; font-weight: 600;
+    background: #e8f5e9; padding: 10px; border-radius: 10px;
+}
+.hidden { display: none; }
+
+/* Insights Section */
+.insights-section { margin-top: 60px; padding-bottom: 60px; }
+.insights-section h2 { font-size: 2rem; margin-bottom: 5px; }
+.section-subtitle { color: var(--text-light); margin-bottom: 30px; }
+.insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+.insight-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.2s; }
+.insight-card:hover { transform: translateY(-5px); }
+.card-image { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+.bg-coral { background: var(--flo-coral-light); }
+.bg-red { background: #ffebee; }
+.bg-blue { background: #e3f2fd; }
+.card-body { padding: 20px; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--flo-coral); background: var(--flo-coral-light); padding: 4px 10px; border-radius: 10px; margin-bottom: 10px; }
+.tag.danger { color: #d32f2f; background: #ffcdd2; }
+.card-body h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.card-body p { color: var(--text-light); font-size: 0.95rem; }
+
+@media (max-width: 900px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .insights-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+    .insights-grid { grid-template-columns: 1fr; }
+    .symptoms-grid { grid-template-columns: repeat(3, 1fr); }
+}

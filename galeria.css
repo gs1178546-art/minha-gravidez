@@ -1,0 +1,145 @@
+:root {
+    --bg-color: #fff0f5;
+    --text-dark: #333;
+    --text-light: #666;
+    --coral: #ff4d6d;
+    --coral-hover: #ff2a55;
+    --card-bg: #ffffff;
+    --shadow: 0 10px 30px rgba(255, 77, 109, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.gallery-header {
+    background: #ffffff;
+    padding: 60px 0;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    margin-bottom: 50px;
+}
+
+.gallery-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.gallery-header h1 span {
+    color: var(--coral);
+}
+
+.gallery-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--coral);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: var(--coral-hover);
+    transform: translateX(-5px);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding-bottom: 60px;
+}
+
+.gallery-item {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(255, 77, 109, 0.2);
+}
+
+.image-wrapper {
+    background: #fdfdfd;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #ffeeee;
+}
+
+.image-wrapper img {
+    max-width: 100%;
+    height: auto;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover .image-wrapper img {
+    transform: scale(1.05);
+}
+
+.item-info {
+    padding: 25px;
+    text-align: center;
+}
+
+.item-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: var(--coral);
+}
+
+.item-info p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.download-btn {
+    display: inline-block;
+    background: var(--coral);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background: var(--coral-hover);
+    box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+}
+
+@media (max-width: 768px) {
+    .gallery-header {
+        padding: 40px 0;
+    }
+    .gallery-header h1 {
+        font-size: 2rem;
+    }
+}

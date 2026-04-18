@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Gravidez</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- TELA 1: LOGIN                              -->
+    <!-- ========================================== -->
+    <div id="screen-login" class="app-screen active">
+        <div class="login-container">
+            <div class="login-logo">Minha<span>Gravidez</span></div>
+            <p class="login-subtitle">O seu guia inteligente de gestação.</p>
+            
+            <div class="login-buttons">
+                <button class="btn-social btn-google" onclick="goToOnboarding()">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                    Entrar com Google
+                </button>
+                <button class="btn-social btn-facebook" onclick="goToOnboarding()">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg" alt="Facebook">
+                    Entrar com Facebook
+                </button>
+                
+                <div class="login-divider"><span>ou</span></div>
+                
+                <button class="btn-primary" onclick="goToOnboarding()">Continuar como Visitante</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TELA 2: MEGA ONBOARDING MÉDICO             -->
+    <!-- ========================================== -->
+    <div id="screen-onboarding" class="app-screen">
+        <div class="onboarding-container" id="surveyContainer">
+            <div class="survey-header">
+                <button class="back-btn" id="surveyBackBtn" onclick="prevQuestion()" style="visibility: hidden;">&larr;</button>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="surveyProgress"></div>
+                </div>
+                <span class="step-text" id="surveyStepText">1 / 25</span>
+            </div>
+
+            <div id="questionBox" class="question-box">
+                <!-- Javascript irá injetar as perguntas aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TELA 3: DASHBOARD PRINCIPAL                -->
+    <!-- ========================================== -->
+    <div id="screen-dashboard" class="app-screen">
+        <header class="app-header">
+            <div class="container header-content">
+                <div class="logo">Minha<span>Gravidez</span></div>
+                <div class="user-welcome">Olá, <span id="displayUserName">Mamãe</span>! ❤️</div>
+                <nav class="top-nav">
+                    <a href="#hoje" class="active">Hoje</a>
+                    <a href="#insights">Insights</a>
+                    <a href="#" onclick="logout()">Sair</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="dashboard-grid">
+                <!-- Left Column: The Circular Tracker & Image -->
+                <section class="tracker-panel">
+                    <div class="date-header">
+                        <p id="currentDate">Hoje</p>
+                        <h1>Sua Gravidez Automática</h1>
+                    </div>
+
+                    <!-- Calendário de Progresso -->
+                    <div class="calendar-bar">
+                        <div class="calendar-info">
+                            <strong>Data Provável do Parto:</strong> <span id="dashboardDpp">Calculando...</span>
+                        </div>
+                    </div>
+
+                    <!-- The Flo-style Circle -->
+                    <div class="circle-container">
+                        <div class="circle-progress">
+                            <div class="circle-content">
+                                <span class="week-label">Semana Atual</span>
+                                <span class="week-number" id="weekDisplay">--</span>
+                                <span class="days-left" id="babySize">Calculando...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="week-controls">
+                        <button id="prevWeek" class="control-btn" title="Ver semanas passadas">&larr; Anterior</button>
+                        <button id="todayWeek" class="control-btn today-btn" title="Voltar para hoje">Hoje</button>
+                        <button id="nextWeek" class="control-btn" title="Ver próximas semanas">Próxima &rarr;</button>
+                    </div>
+
+                    <div class="baby-3d-card">
+                        <div class="image-wrapper" id="babyImageWrapper">
+                            <img id="babyImage" src="" alt="Bebê em Desenvolvimento">
+                        </div>
+                        <div class="baby-info">
+                            <h3 id="weekTitle">Semana --</h3>
+                            <p id="babyDescription">Carregando desenvolvimento do bebê...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Column: Symptom Logger -->
+                <div class="right-panel">
+                    
+                    <section class="logger-panel">
+                        <h2>Como você está se sentindo hoje?</h2>
+                        <p>Registre seus sintomas para acompanhar sua saúde.</p>
+                        
+                        <div class="symptoms-category">Essenciais</div>
+                        <div class="symptoms-grid">
+                            <div class="symptom-item" data-type="water">
+                                <div class="symptom-icon">💧</div>
+                                <span>Água</span>
+                            </div>
+                            <div class="symptom-item" data-type="sleep">
+                                <div class="symptom-icon">💤</div>
+                                <span>Sono</span>
+                            </div>
+                            <div class="symptom-item" data-type="weight">
+                                <div class="symptom-icon">⚖️</div>
+                                <span>Peso</span>
+                            </div>
+                        </div>
+
+                        <div class="symptoms-category">Humor</div>
+                        <div class="symptoms-grid">
+                            <div class="symptom-item" data-type="mood-calm">
+                                <div class="symptom-icon">😌</div>
+                                <span>Calma</span>
+                            </div>
+                            <div class="symptom-item" data-type="mood-happy">
+                                <div class="symptom-icon">😊</div>
+                                <span>Feliz</span>
+                            </div>
+                            <div class="symptom-item" data-type="mood-swings">
+                                <div class="symptom-icon">🎢</div>
+                                <span>Oscilação</span>
+                            </div>
+                            <div class="symptom-item" data-type="mood-irritated">
+                                <div class="symptom-icon">😠</div>
+                                <span>Irritada</span>
+                            </div>
+                            <div class="symptom-item" data-type="mood-sad">
+                                <div class="symptom-icon">😢</div>
+                                <span>Triste</span>
+                            </div>
+                            <div class="symptom-item" data-type="mood-anxious">
+                                <div class="symptom-icon">😰</div>
+                                <span>Ansiosa</span>
+                            </div>
+                        </div>
+
+                        <div class="symptoms-category">Sintomas Físicos</div>
+                        <div class="symptoms-grid">
+                            <div class="symptom-item" data-type="fine">
+                                <div class="symptom-icon">✅</div>
+                                <span>Tudo bem</span>
+                            </div>
+                            <div class="symptom-item" data-type="cramps">
+                                <div class="symptom-icon">⚡</div>
+                                <span>Cólica</span>
+                            </div>
+                            <div class="symptom-item" data-type="breasts">
+                                <div class="symptom-icon">🍈</div>
+                                <span>Seios sensíveis</span>
+                            </div>
+                            <div class="symptom-item" data-type="headache">
+                                <div class="symptom-icon">🤕</div>
+                                <span>Dor de cabeça</span>
+                            </div>
+                            <div class="symptom-item" data-type="backache">
+                                <div class="symptom-icon">🦴</div>
+                                <span>Dor costas</span>
+                            </div>
+                            <div class="symptom-item" data-type="nausea">
+                                <div class="symptom-icon">🤢</div>
+                                <span>Enjoo</span>
+                            </div>
+                            <div class="symptom-item" data-type="fatigue">
+                                <div class="symptom-icon">🥱</div>
+                                <span>Cansaço</span>
+                            </div>
+                            <div class="symptom-item" data-type="bloating">
+                                <div class="symptom-icon">🎈</div>
+                                <span>Inchaço</span>
+                            </div>
+                            <div class="symptom-item" data-type="cravings">
+                                <div class="symptom-icon">🍩</div>
+                                <span>Desejos</span>
+                            </div>
+                        </div>
+
+                        <div class="symptoms-category">Digestão e Secreção</div>
+                        <div class="symptoms-grid">
+                            <div class="symptom-item" data-type="constipation">
+                                <div class="symptom-icon">🚽</div>
+                                <span>Prisão ventre</span>
+                            </div>
+                            <div class="symptom-item" data-type="spotting">
+                                <div class="symptom-icon">🩸</div>
+                                <span>Spotting</span>
+                            </div>
+                            <div class="symptom-item" data-type="discharge">
+                                <div class="symptom-icon">💧</div>
+                                <span>Muco</span>
+                            </div>
+                        </div>
+                        
+                        <button id="saveSymptomsBtn" class="primary-btn">Registrar Sintomas</button>
+                        <div id="saveMessage" class="success-message hidden">Sintomas salvos no seu diário! ❤️</div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Insights Feed -->
+            <section class="insights-section" id="insights">
+                <h2>Insights para Você</h2>
+                <p class="section-subtitle">Conteúdo diário baseado no seu momento gestacional.</p>
+                
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="card-image bg-coral"><span>🍎</span></div>
+                        <div class="card-body">
+                            <span class="tag">Nutrição</span>
+                            <h3>O que Comer na Gravidez</h3>
+                            <p>O foco deve ser a nutrição, não "comer por dois". Priorize frutas e verduras.</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="card-image bg-red"><span>⚠️</span></div>
+                        <div class="card-body">
+                            <span class="tag danger">Atenção</span>
+                            <h3>Alimentos Proibidos</h3>
+                            <p>Evite carnes cruas e queijos não pasteurizados para prevenir infecções.</p>
+                        </div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="card-image bg-blue"><span>🏃‍♀️</span></div>
+                        <div class="card-body">
+                            <span class="tag">Atividade Física</span>
+                            <h3>O Teste da Fala</h3>
+                            <p>Você deve conseguir conversar enquanto malha. Caminhadas são ideais.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="overlay-active" id="zoomOverlay">
+        <img id="zoomImagePopup" src="" alt="Zoom Bebê">
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
